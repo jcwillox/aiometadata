@@ -952,12 +952,39 @@ function parseCreditsLink(credits, castCount, metaProvider = 'tmdb') {
 
 
 
-function buildLinks(imdbRating, imdbId, title, type, genres, credits, language, castCount, userUUID, isTvdb = false, metaProvider = 'tmdb') {
+function buildLinks(imdbRating, imdbId, title, type, genres, credits, language, castCount, userUUID, isTvdb = false, metaProvider = 'tmdb', trailers = [], config = {}) {
   const links = [];
 
   if (imdbId) {
     links.push(parseImdbLink(imdbRating, imdbId));
     links.push(parseShareLink(title, imdbId, type));
+  }
+
+  if (config.showSimklLink) {
+    const [prefix, identifier] = imdbId.startsWith("tt")
+      ? ["imdb", imdbId]
+      : imdbId.split(":");
+    links.push({
+      name: "simkl",
+      category: "links",
+      url: `https://api.simkl.com/redirect?to=Simkl&${prefix}=${identifier}`
+    });
+  }
+
+  if (config.showTraktLink && imdbId) {
+    links.push({
+      name: "trakt",
+      category: "links",
+      url: `https://trakt.tv/${type === 'movie' ? 'movies' : 'shows'}/${imdbId}`
+    });
+  }
+
+  if (config.showYouTubeLink && trailers.length > 0) {
+    links.push({
+      name: "youtube trailer",
+      category: "links",
+      url: `https://www.youtube.com/watch?v=${trailers[0].source}`
+    });
   }
 
   const genreLinks = parseGenreLink(genres, type, userUUID, isTvdb);

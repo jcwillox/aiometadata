@@ -494,6 +494,44 @@ export function GeneralSettings() {
             onCheckedChange={handleShowRateMeButtonChange}
           />
         </div>
+
+        {/* External Links Subsection */}
+        <div>
+          <h3 className="text-xl font-semibold mt-8 mb-4">External Links</h3>
+          <div className="flex items-center justify-between p-4 rounded-lg border border-transparent hover:border-border hover:bg-accent transition-colors">
+            <div>
+              <Label htmlFor="show-simkl-link" className="text-lg font-medium">Show Simkl Link</Label>
+              <p className="text-sm text-muted-foreground">Display a link to view on Simkl.</p>
+            </div>
+            <Switch
+              id="show-simkl-link"
+              checked={!!config.showSimklLink}
+              onCheckedChange={(checked: boolean) => setConfig(prev => ({ ...prev, showSimklLink: checked }))}
+            />
+          </div>
+          <div className="flex items-center justify-between p-4 rounded-lg border border-transparent hover:border-border hover:bg-accent transition-colors">
+            <div>
+              <Label htmlFor="show-trakt-link" className="text-lg font-medium">Show Trakt Link</Label>
+              <p className="text-sm text-muted-foreground">Display a link to view on Trakt.</p>
+            </div>
+            <Switch
+              id="show-trakt-link"
+              checked={!!config.showTraktLink}
+              onCheckedChange={(checked: boolean) => setConfig(prev => ({ ...prev, showTraktLink: checked }))}
+            />
+          </div>
+          <div className="flex items-center justify-between p-4 rounded-lg border border-transparent hover:border-border hover:bg-accent transition-colors">
+            <div>
+              <Label htmlFor="show-youtube-link" className="text-lg font-medium">Show YouTube Trailer Link</Label>
+              <p className="text-sm text-muted-foreground">Display a link to watch the trailer on YouTube.</p>
+            </div>
+            <Switch
+              id="show-youtube-link"
+              checked={!!config.showYouTubeLink}
+              onCheckedChange={(checked: boolean) => setConfig(prev => ({ ...prev, showYouTubeLink: checked }))}
+            />
+          </div>
+        </div>
         
       </div>
     </div>
