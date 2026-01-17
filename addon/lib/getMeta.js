@@ -1156,7 +1156,7 @@ async function buildTmdbMovieResponse(stremioId, movieData, language, config, us
     movieData.original_title
   );
   const certification = Utils.getTmdbMovieCertificationForCountry(movieData.release_dates);
-  let links = Utils.buildLinks(imdbRating, imdbId, title, 'movie', movieData.genres, credits, language, castCount, userUUID);
+  let links = Utils.buildLinks(imdbRating, imdbId, title, 'movie', movieData.genres, credits, language, castCount, userUUID, false, 'tmdb', finalTrailers, config);
   if (certification && config.displayAgeRating) {
     const certificationLink = {
       name: certification,
@@ -1629,7 +1629,7 @@ async function buildTmdbSeriesResponse(stremioId, seriesData, language, config, 
   }
 
   const certification = Utils.getTmdbTvCertificationForCountry(seriesData.content_ratings);
-  let links = [ ...Utils.buildLinks(imdbRating, imdbId, name, 'series', seriesData.genres, credits, language, castCount, userUUID), ...directorLinks, ...writerLinks];
+  let links = [ ...Utils.buildLinks(imdbRating, imdbId, name, 'series', seriesData.genres, credits, language, castCount, userUUID, false, 'tmdb', finalTrailers, config), ...directorLinks, ...writerLinks];
   if (certification && config.displayAgeRating) {
     const certificationLink = {
       name: certification,
@@ -1785,7 +1785,7 @@ async function buildTvdbMovieResponse(stremioId, movieData, language, config, us
       certification = Utils.getTmdbMovieCertificationForCountry(release_dates);
     }
   }
-  let links = [...Utils.buildLinks(imdbRating, imdbId, translatedName, 'movie', movieData.genres, movieCredits, language, castCount, userUUID, true, 'tvdb'), ...directorLinks, ...writerLinks];
+  let links = [...Utils.buildLinks(imdbRating, imdbId, translatedName, 'movie', movieData.genres, movieCredits, language, castCount, userUUID, true, 'tvdb', trailers, config), ...directorLinks, ...writerLinks];
   if(certification && config.displayAgeRating){
     const certificationLink = {
       name: certification,
@@ -2211,7 +2211,7 @@ async function buildTvdbSeriesResponse(stremioId, tvdbShow, tvdbEpisodes, langua
   }
 
   const certification = Utils.getTvdbCertification(tvdbShow.contentRatings, 'usa', 'tv');
-  let links = [...Utils.buildLinks(imdbRating, imdbId, translatedName, 'series', tvdbShow.genres, tvdbCredits, language, castCount, userUUID, true, 'tvdb'), ...directorLinks, ...writerLinks];
+  let links = [...Utils.buildLinks(imdbRating, imdbId, translatedName, 'series', tvdbShow.genres, tvdbCredits, language, castCount, userUUID, true, 'tvdb', trailers, config), ...directorLinks, ...writerLinks];
   if(certification && config.displayAgeRating){
     const certificationLink = {
       name: certification,
@@ -2511,7 +2511,7 @@ async function buildSeriesResponseFromTvmaze(stremioId, tvmazeShow, episodes, la
     logoUrl =  imdb.getLogoFromImdb(imdbId);
   }
 
-  let links = [...Utils.buildLinks(imdbRating, imdbId, name, 'series', tvmazeShow.genres.map(g => ({ name: g })), tvmazeCredits, language, castCount, userUUID, false, 'tvmaze'), ...producerLinks, ...writerLinks];
+  let links = [...Utils.buildLinks(imdbRating, imdbId, name, 'series', tvmazeShow.genres.map(g => ({ name: g })), tvmazeCredits, language, castCount, userUUID, false, 'tvmaze', [], config), ...producerLinks, ...writerLinks];
   if(certification && config.displayAgeRating){
     const certificationLink = {
       name: certification,

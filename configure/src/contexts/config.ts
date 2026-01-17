@@ -130,6 +130,9 @@ export interface AppConfig {
   sfw: boolean;
   hideUnreleasedDigital: boolean;
   hideUnreleasedDigitalSearch: boolean;
+  showSimklLink?: boolean;
+  showTraktLink?: boolean;
+  showYouTubeLink?: boolean;
   exclusionKeywords?: string;
   regexExclusionFilter?: string;
   searchEnabled: boolean;
